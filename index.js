@@ -2,14 +2,23 @@ let result = 0;
 let currentValue = 0;
 
 const START_OPERATION = "+";
-let currentOperation = START_OPERATION;
+let currentOperation = "";
 
+const displayParagraph = document.querySelector("#display");
+
+setUp();
 setUpDigits();
 setUpOperations();
 setUpEqual();
+setUpClear();
 
-const displayParagraph = document.querySelector("#display");
-displayValue(result);
+function setUp() {
+	result = 0;
+	currentValue = 0;
+	currentOperation = START_OPERATION;
+
+	displayValue(result);
+}
 
 function setUpDigits() {
 	const buttons = Array.from(document.querySelectorAll(".digit"));
@@ -39,6 +48,14 @@ function setUpEqual() {
 
 	button.addEventListener("click", () => {
 		startNewValue(START_OPERATION);
+	});
+}
+
+function setUpClear() {
+	const button = document.querySelector("#clear");
+
+	button.addEventListener("click", () => {
+		setUp();
 	});
 }
 
