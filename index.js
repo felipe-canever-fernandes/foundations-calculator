@@ -8,7 +8,7 @@ displayCurrentValue();
 
 function setUpDigits() {
 	for (let digit of digits) {
-		digit.addEventListener("click", (event) => {
+		digit.addEventListener("click", () => {
 			const content = digit.textContent;
 			const value = Number(content);
 			updateValue(value);
