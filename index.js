@@ -1,9 +1,12 @@
 let result = 0;
 let currentValue = 0;
-let currentOperation = "+";
+
+const START_OPERATION = "+";
+let currentOperation = START_OPERATION;
 
 setUpDigits();
 setUpOperations();
+setUpEqual();
 
 const displayParagraph = document.querySelector("#display");
 displayValue(result);
@@ -31,6 +34,14 @@ function setUpOperations() {
 			startNewValue(operation);
 		});
 	}
+}
+
+function setUpEqual() {
+	const button = document.querySelector("#equal");
+
+	button.addEventListener("click", () => {
+		startNewValue(START_OPERATION);
+	});
 }
 
 function updateValue(digit) {
