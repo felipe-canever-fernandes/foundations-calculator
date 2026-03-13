@@ -2,16 +2,15 @@ let result = 0;
 let currentValue = 0;
 let currentOperation = "+";
 
-const digitButtons = Array.from(document.querySelectorAll(".digit"));
-setUpDigits(digitButtons);
-
-const operationButtons = Array.from(document.querySelectorAll(".operation"));
-setUpOperations(operationButtons);
+setUpDigits();
+setUpOperations();
 
 const displayParagraph = document.querySelector("#display");
 displayValue(result);
 
 function setUpDigits() {
+	const digitButtons = Array.from(document.querySelectorAll(".digit"));
+
 	for (let button of digitButtons) {
 		button.addEventListener("click", () => {
 			const content = button.textContent;
@@ -22,6 +21,10 @@ function setUpDigits() {
 }
 
 function setUpOperations() {
+	const operationButtons = Array.from(
+		document.querySelectorAll(".operation"),
+	);
+
 	for (let button of operationButtons) {
 		button.addEventListener("click", () => {
 			const operation = button.textContent;
