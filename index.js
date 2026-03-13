@@ -2,19 +2,19 @@ let result = 0;
 let currentValue = 0;
 let currentOperation = "+";
 
-const digits = Array.from(document.querySelectorAll(".digit"));
-setUpDigits(digits);
+const digitButtons = Array.from(document.querySelectorAll(".digit"));
+setUpDigits(digitButtons);
 
-const operations = Array.from(document.querySelectorAll(".operation"));
-setUpOperations(operations);
+const operationButtons = Array.from(document.querySelectorAll(".operation"));
+setUpOperations(operationButtons);
 
-const display = document.querySelector("#display");
+const displayParagraph = document.querySelector("#display");
 displayValue(result);
 
 function setUpDigits() {
-	for (let digit of digits) {
-		digit.addEventListener("click", () => {
-			const content = digit.textContent;
+	for (let button of digitButtons) {
+		button.addEventListener("click", () => {
+			const content = button.textContent;
 			const value = Number(content);
 			updateValue(value);
 		});
@@ -22,9 +22,9 @@ function setUpDigits() {
 }
 
 function setUpOperations() {
-	for (let operationButton of operations) {
-		operationButton.addEventListener("click", () => {
-			const operation = operationButton.textContent;
+	for (let button of operationButtons) {
+		button.addEventListener("click", () => {
+			const operation = button.textContent;
 			startNewValue(operation);
 		});
 	}
@@ -46,7 +46,7 @@ function startNewValue(newOperation) {
 }
 
 function displayValue(value) {
-	display.textContent = value;
+	displayParagraph.textContent = value;
 }
 
 function operate(operation, a, b) {
