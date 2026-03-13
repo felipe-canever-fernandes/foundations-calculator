@@ -1,11 +1,10 @@
-let a = 0;
-let b = 0;
+let currentValue = 0;
 
 const digits = Array.from(document.querySelectorAll(".digit"));
 setUpDigits(digits);
 
 const display = document.querySelector("#display");
-displayValue(0);
+displayCurrentValue();
 
 function setUpDigits() {
 	for (let digit of digits) {
@@ -18,14 +17,14 @@ function setUpDigits() {
 }
 
 function updateValue(digit) {
-	a *= 10;
-	a += digit;
+	currentValue *= 10;
+	currentValue += digit;
 
-	displayValue(a);
+	displayCurrentValue();
 }
 
-function displayValue(value) {
-	display.textContent = value;
+function displayCurrentValue() {
+	display.textContent = currentValue;
 }
 
 function operate(operation, a, b) {
