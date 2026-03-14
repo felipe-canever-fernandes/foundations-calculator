@@ -2,6 +2,7 @@ let result = 0;
 
 const START_STRING = "0";
 let currentString = "";
+let hasPoint = false;
 
 const START_OPERATION = "+";
 let currentOperation = "";
@@ -17,6 +18,7 @@ setUpClear();
 function setUp() {
 	result = 0;
 	currentString = START_STRING;
+	hasPoint = false;
 	currentOperation = START_OPERATION;
 
 	displayValue(result);
@@ -66,7 +68,11 @@ function updateValue(digit) {
 }
 
 function addDigitToValue(digit) {
-	if (currentString[0] === "0" && currentString.length === 1) {
+	if (
+		currentString[0] === "0"
+		&& currentString.length === 1
+		&& digit !== "."
+	) {
 		currentString = "";
 	}
 
