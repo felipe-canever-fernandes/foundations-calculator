@@ -16,11 +16,7 @@ setUpEqual();
 setUpClear();
 
 function setUp() {
-	result = 0;
-	currentString = START_STRING;
-	hasPoint = false;
-	currentOperation = START_OPERATION;
-
+	cleanUp();
 	displayValue(result);
 }
 
@@ -51,7 +47,15 @@ function setUpEqual() {
 
 	button.addEventListener("click", () => {
 		startNewValue(START_OPERATION);
+		cleanUp();
 	});
+}
+
+function cleanUp() {
+	result = 0;
+	currentString = START_STRING;
+	hasPoint = false;
+	currentOperation = START_OPERATION;
 }
 
 function setUpClear() {
