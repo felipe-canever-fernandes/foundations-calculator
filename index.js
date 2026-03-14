@@ -72,12 +72,18 @@ function updateValue(digit) {
 }
 
 function addDigitToValue(digit) {
-	if (
-		currentString[0] === "0"
-		&& currentString.length === 1
-		&& digit !== "."
-	) {
-		currentString = "";
+	if (digit !== ".") {
+		if (
+			currentString[0] === "0"
+			&& currentString.length === 1
+			&& digit !== "."
+		) {
+			currentString = "";
+		}
+	} else if (!hasPoint) {
+		hasPoint = true;
+	} else {
+		return;
 	}
 
 	currentString += digit;
@@ -89,6 +95,7 @@ function startNewValue(newOperation) {
 	displayValue(result);
 
 	currentString = START_STRING;
+	hasPoint = false;
 	currentOperation = newOperation;
 }
 
