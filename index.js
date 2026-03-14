@@ -13,6 +13,7 @@ setUp();
 setUpDigits();
 setUpOperations();
 setUpEqual();
+setUpBackspace();
 setUpClear();
 
 function setUp() {
@@ -26,7 +27,8 @@ function setUpDigits() {
 	for (let button of buttons) {
 		button.addEventListener("click", () => {
 			const digit = button.textContent;
-			updateValue(digit);
+			addDigitToValue(digit);
+			displayValue(currentString);
 		});
 	}
 }
@@ -51,6 +53,15 @@ function setUpEqual() {
 	});
 }
 
+function setUpBackspace() {
+	const button = document.querySelector("#backspace");
+
+	button.addEventListener("click", () => {
+		removeDigitFromValue();
+		displayValue(currentString);
+	});
+}
+
 function cleanUp() {
 	result = 0;
 	currentString = START_STRING;
@@ -64,11 +75,6 @@ function setUpClear() {
 	button.addEventListener("click", () => {
 		setUp();
 	});
-}
-
-function updateValue(digit) {
-	addDigitToValue(digit);
-	displayValue(currentString);
 }
 
 function addDigitToValue(digit) {
@@ -87,6 +93,16 @@ function addDigitToValue(digit) {
 	}
 
 	currentString += digit;
+}
+
+function removeDigitFromValue() {
+	const length = currentString.length;
+	if (length === 1) {
+		currentString = "0";
+		return;
+	}
+
+	currentString = currentString.slice(0, length - 1);
 }
 
 function startNewValue(newOperation) {
