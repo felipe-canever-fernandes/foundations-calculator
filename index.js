@@ -25,10 +25,17 @@ function setUpDigits() {
 	const buttons = Array.from(document.querySelectorAll(".digit"));
 
 	for (let button of buttons) {
+		const digit = button.textContent;
+
 		button.addEventListener("click", () => {
-			const digit = button.textContent;
 			addDigitToValue(digit);
 			displayValue(currentString);
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === digit) {
+				button.click();
+			}
 		});
 	}
 }
@@ -37,9 +44,16 @@ function setUpOperations() {
 	const buttons = Array.from(document.querySelectorAll(".operation"));
 
 	for (let button of buttons) {
+		const operation = button.textContent;
+
 		button.addEventListener("click", () => {
-			const operation = button.textContent;
 			startNewValue(operation);
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === operation) {
+				button.click();
+			}
 		});
 	}
 }
@@ -51,6 +65,12 @@ function setUpEqual() {
 		startNewValue(START_OPERATION);
 		cleanUp();
 	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Enter") {
+			button.click();
+		}
+	});
 }
 
 function setUpBackspace() {
@@ -59,6 +79,12 @@ function setUpBackspace() {
 	button.addEventListener("click", () => {
 		removeDigitFromValue();
 		displayValue(currentString);
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Backspace") {
+			button.click();
+		}
 	});
 }
 
@@ -74,6 +100,12 @@ function setUpClear() {
 
 	button.addEventListener("click", () => {
 		setUp();
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") {
+			button.click();
+		}
 	});
 }
 
