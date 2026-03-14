@@ -1,5 +1,7 @@
 let result = 0;
-let currentValue = 0;
+
+const START_STRING = "0";
+let currentString = "";
 
 const START_OPERATION = "+";
 let currentOperation = "";
@@ -14,7 +16,7 @@ setUpClear();
 
 function setUp() {
 	result = 0;
-	currentValue = 0;
+	currentString = START_STRING;
 	currentOperation = START_OPERATION;
 
 	displayValue(result);
@@ -25,9 +27,8 @@ function setUpDigits() {
 
 	for (let button of buttons) {
 		button.addEventListener("click", () => {
-			const content = button.textContent;
-			const value = Number(content);
-			updateValue(value);
+			const digit = button.textContent;
+			updateValue(digit);
 		});
 	}
 }
@@ -60,17 +61,24 @@ function setUpClear() {
 }
 
 function updateValue(digit) {
-	currentValue *= 10;
-	currentValue += digit;
+	addDigitToValue(digit);
+	displayValue(currentString);
+}
 
-	displayValue(currentValue);
+function addDigitToValue(digit) {
+	if (currentString[0] === "0" && currentString.length === 1) {
+		currentString = "";
+	}
+
+	currentString += digit;
 }
 
 function startNewValue(newOperation) {
+	const currentValue = Number(currentString);
 	result = operate(currentOperation, result, currentValue);
 	displayValue(result);
 
-	currentValue = 0;
+	currentString = START_STRING;
 	currentOperation = newOperation;
 }
 
