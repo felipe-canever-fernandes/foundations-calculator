@@ -110,5 +110,10 @@ function multiply(a, b) {
 }
 
 function divide(a, b) {
+	if (b === 0) {
+		alert("Tried to divide by 0, didn't ya!");
+		return 0;
+	}
+
 	return a / b;
 }
