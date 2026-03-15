@@ -20,6 +20,8 @@ body {
 }
 
 .keyboard {
+	width: 256px;
+
 	display: flex;
 	flex-wrap: wrap;
 }
@@ -29,9 +31,10 @@ body {
 }
 
 .key {
-	flex: 0 0 calc(100% / 4);
+	width: 64px;
+	height: 64px;
 }
 
 .key.big {
-	flex-basis: calc(100% / 2);
+	width: 128px;
 }
