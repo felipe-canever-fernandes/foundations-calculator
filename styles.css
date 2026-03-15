@@ -7,6 +7,8 @@
 }
 
 body {
+	font-size: 32px;
+
 	height: 100vh;
 
 	display: flex;
@@ -21,6 +23,10 @@ body {
 .keyboard {
 	display: flex;
 	flex-wrap: wrap;
+}
+
+.keyboard button {
+	font: inherit;
 }
 
 .key {
