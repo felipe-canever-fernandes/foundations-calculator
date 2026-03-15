@@ -1,0 +1,32 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+
+	border: 1px solid gray;
+}
+
+body {
+	height: 100vh;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.display {
+	text-align: right;
+}
+
+.keyboard {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.key {
+	flex: 0 0 calc(100% / 4);
+}
+
+.key.big {
+	flex-basis: calc(100% / 2);
+}
