@@ -64,7 +64,6 @@ function setUpEqual() {
 
 	button.addEventListener("click", () => {
 		startNewValue(START_OPERATION);
-		cleanUp();
 	});
 
 	document.addEventListener("keydown", (event) => {
