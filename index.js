@@ -44,7 +44,8 @@ function setUpOperations() {
 	const buttons = Array.from(document.querySelectorAll(".operation"));
 
 	for (let button of buttons) {
-		const operation = button.textContent;
+		const symbol = button.textContent;
+		const operation = mapFromSymbolToOperation(symbol);
 
 		button.addEventListener("click", () => {
 			startNewValue(operation);
@@ -88,13 +89,6 @@ function setUpBackspace() {
 	});
 }
 
-function cleanUp() {
-	result = 0;
-	currentString = START_STRING;
-	hasPoint = false;
-	currentOperation = START_OPERATION;
-}
-
 function setUpClear() {
 	const button = document.querySelector("#clear");
 
@@ -107,6 +101,13 @@ function setUpClear() {
 			button.click();
 		}
 	});
+}
+
+function cleanUp() {
+	result = 0;
+	currentString = START_STRING;
+	hasPoint = false;
+	currentOperation = START_OPERATION;
 }
 
 function addDigitToValue(digit) {
@@ -145,6 +146,22 @@ function startNewValue(newOperation) {
 	currentString = START_STRING;
 	hasPoint = false;
 	currentOperation = newOperation;
+}
+
+function mapFromSymbolToOperation(symbol) {
+	switch (symbol) {
+		case "−":
+			return "-";
+
+		case "×":
+			return "*";
+
+		case "÷":
+			return "/";
+
+		default:
+			return symbol;
+	}
 }
 
 function displayValue(value) {
