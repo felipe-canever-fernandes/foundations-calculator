@@ -1,5 +1,6 @@
-let result = 0;
+let result = "0";
 
+const MAXIMUM_STRING_SIZE = 15;
 const START_STRING = "0";
 let currentString = "";
 let hasPoint = false;
@@ -18,7 +19,7 @@ setUpClear();
 
 function setUp() {
 	cleanUp();
-	displayValue(result);
+	displayValue(String(result));
 }
 
 function setUpDigits() {
@@ -110,6 +111,10 @@ function cleanUp() {
 }
 
 function addDigitToValue(digit) {
+	if (currentString.length === MAXIMUM_STRING_SIZE) {
+		return;
+	}
+
 	if (digit !== ".") {
 		if (
 			currentString[0] === "0"
@@ -140,7 +145,7 @@ function removeDigitFromValue() {
 function startNewValue(newOperation) {
 	const currentValue = Number(currentString);
 	result = operate(currentOperation, result, currentValue);
-	displayValue(result);
+	displayValue(String(result));
 
 	currentString = START_STRING;
 	hasPoint = false;
@@ -164,6 +169,7 @@ function mapFromSymbolToOperation(symbol) {
 }
 
 function displayValue(value) {
+	value = value.slice(0, MAXIMUM_STRING_SIZE);
 	displayParagraph.textContent = value;
 }
 
