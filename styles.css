@@ -18,7 +18,7 @@
 
 body {
 	font-family: "Google Sans";
-	font-size: 32px;
+	font-size: 30px;
 	color: var(--text-strong);
 	background-color: var(--fill);
 
@@ -42,7 +42,9 @@ body {
 
 .display {
 	padding: 8px;
+	background-color: var(--fill);
 	border: 1px solid var(--stroke-strong);
+	border-top: 2px solid var(--stroke-strong);
 	border-radius: 8px;
 	text-align: right;
 }
@@ -55,14 +57,12 @@ body {
 	gap: 8px;
 }
 
-.keyboard button {
-	font: inherit;
-}
-
 .key {
+	font-size: 24px;
 	width: 64px;
 	height: 64px;
 	border: 1px solid var(--stroke-strong);
+	border-bottom: 2px solid var(--brand);
 	border-radius: 8px;
 	color: var(--text-weak);
 	background-color: var(--background);
@@ -70,14 +70,17 @@ body {
 
 .key:hover {
 	background-color: var(--fill);
+	border-bottom-width: 4px;
 }
 
 .key:active {
 	background-color: var(--stroke-weak);
+	border-bottom-width: 0px;
 }
 
 .key.function {
 	border-color: var(--stroke-weak);
+	border-bottom: 2px solid var(--stroke-strong);
 	color: var(--brand);
 }
 
@@ -93,6 +96,7 @@ body {
 	color: var(--background);
 	background-color: var(--brand);
 	border: none;
+	border-bottom: 2px solid var(--text-strong);
 }
 
 .key.equals:hover {
@@ -102,4 +106,12 @@ body {
 .key.equals:active {
 	background-color: var(--text-strong);
 	color: var(--fill);
+}
+
+.key:hover {
+	border-bottom-width: 4px;
+}
+
+.key:active {
+	border-bottom-width: 0px;
 }
