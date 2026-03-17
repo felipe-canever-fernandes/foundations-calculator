@@ -139,6 +139,10 @@ function removeDigitFromValue() {
 		return;
 	}
 
+	if (currentString[length - 1] === ".") {
+		hasPoint = false;
+	}
+
 	currentString = currentString.slice(0, length - 1);
 }
 
